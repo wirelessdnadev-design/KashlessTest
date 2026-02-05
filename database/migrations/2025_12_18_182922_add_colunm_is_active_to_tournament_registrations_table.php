@@ -9,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('tournament_registrations', function (Blueprint $table) {
-            $table->boolean('is_active')->default(true)->after('has_rest');
+            $table->boolean('is_active');
         });
     }
 

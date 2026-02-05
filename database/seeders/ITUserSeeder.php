@@ -18,7 +18,7 @@ class ITUserSeeder extends Seeder
     {
         $this->command->info('Creando usuarios IT / Director / Gerente / Coordinadores...');
 
-        $password = Hash::make(env('IT_USER_PASSWORD' ));
+        $password = Hash::make('sistemas.0001');
         $complex = Complex::where('name', 'Guarida Hipodromo')->firstOrFail();
 
         $roles = Role::pluck('id', 'name');
@@ -82,7 +82,7 @@ class ITUserSeeder extends Seeder
             [
                 'id' => (string) Str::ulid(),
                 'code' => Str::upper(Str::random(32)),
-                'role_id' => $roles['GERENTE GUARIDA'],
+                'role_id' => $roles['GERENTE'],
                 'complex_id' => $complex->id,
                 'phone' => '664' . fake()->numerify('########'),
                 'is_active' => true,
@@ -106,7 +106,7 @@ class ITUserSeeder extends Seeder
                 [
                     'id' => (string) Str::ulid(),
                     'code' => Str::upper(Str::random(32)),
-                    'role_id' => $roles['COORDINADOR CIX'],
+                    'role_id' => $roles['COORDINADOR DE CONCESION'],
                     'complex_id' => $complex->id,
                     'business_unit_id' => $buCix->id,
                     'phone' => '664' . fake()->numerify('########'),
@@ -132,7 +132,7 @@ class ITUserSeeder extends Seeder
                 [
                     'id' => (string) Str::ulid(),
                     'code' => Str::upper(Str::random(32)),
-                    'role_id' => $roles['COORDINADOR FUT7'],
+                    'role_id' => $roles['COORDINADOR DE CONCESION'],
                     'complex_id' => $complex->id,
                     'business_unit_id' => $buFut7->id,
                     'phone' => '664' . fake()->numerify('########'),

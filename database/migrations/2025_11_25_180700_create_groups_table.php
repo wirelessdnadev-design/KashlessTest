@@ -26,7 +26,6 @@ return new class extends Migration
             $table->foreignId('updated_by')->constrained('users');
             $table->timestamps();
         });
-        DB::statement('ALTER TABLE groups ADD CONSTRAINT check_max_capacity CHECK (max_capacity >= 0)');
     }
 
     /**

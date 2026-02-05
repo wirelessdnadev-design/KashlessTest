@@ -15,7 +15,7 @@ return new class extends Migration
             $table->foreignUlid('playing_field_id')->constrained('playing_fields');
             $table->foreignUlid('business_unit_id')->constrained('business_units');
             $table->timestamps();
-            $table->unique(['playing_field_id', 'business_unit_id']);
+            $table->unique(['playing_field_id', 'business_unit_id'], 'ordering_unique_columns');
         });
     }
 
